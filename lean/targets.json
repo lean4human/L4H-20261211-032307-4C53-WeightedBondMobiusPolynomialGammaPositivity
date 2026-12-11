@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-032307-4C53-WeightedBondMobiusPolynomialGammaPositivity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G$ be any finite simple graph with $n$ vertices and $k$ connected components, and put $d=n-k$. Prove that the sign-corrected Möbius polynomial $(-1)^d\\mu_G(t)$ is $\\gamma$-positive. That is, show that there are nonnegative real numbers $\\gamma_0,\\ldots,\\gamma_{\\lfloor d/2\\rfloor}$ such that\n$$\n(-1)^d\\mu_G(t)=\\sum_{j=0}^{\\lfloor d/2\\rfloor}\\gamma_j\\,t^j(1+t)^{d-2j}.\n$$",
+          "title": "Gamma-positivity of weighted bond Möbius polynomials",
+          "value": "The conjecture extends the authors’ gamma-positivity theorem from chordal graphs to all finite graphs. A gamma expansion with nonnegative coefficients would give a nonnegative symmetric unimodal coefficient sequence for the signed Möbius polynomial."
+        },
+        "zh": {
+          "statement": "设 $G$ 为任意有限简单图，有 $n$ 个顶点和 $k$ 个连通分量，令 $d=n-k$。证明经符号修正的莫比乌斯多项式 $(-1)^d\\mu_G(t)$ 具有 $\\gamma$-正性，即存在非负实数 $\\gamma_0,\\ldots,\\gamma_{\\lfloor d/2\\rfloor}$，使下式成立。\n$$\n(-1)^d\\mu_G(t)=\\sum_{j=0}^{\\lfloor d/2\\rfloor}\\gamma_j\\,t^j(1+t)^{d-2j}.\n$$",
+          "title": "加权键莫比乌斯多项式的伽马正性",
+          "value": "该猜想把作者对弦图证明的伽马正性推广到所有有限图。若伽马展开的系数均非负，则经符号修正的莫比乌斯多项式具有非负、对称且单峰的系数序列。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Rafael S. González D’León",
+          "Michelle L. Wachs"
+        ],
+        "locator": "Conjecture 4.12, item one, Section 4, page 26.",
+        "path": "README.md",
+        "prior_credit": "González D’León and Wachs state the conjecture for arbitrary graphs. They prove the chordal case in Theorem 1.2 and Corollary 4.6, and report computational checks for connected graphs on at most seven vertices.",
+        "revision": "717dd37a832c66f04be1139270dfd330758b0d65",
+        "sha256": "f3a41804f6adb2fcef37700c243ed4cec78b2bf59be1f6bd2e20b1a2ef5bf9c4"
+      },
+      "state": "preparing",
+      "target_digest": "af3c284f0656408dd742d3619e4bca61e226d88009c27cc69739328ed6a9b5ba"
+    }
+  }
 }
