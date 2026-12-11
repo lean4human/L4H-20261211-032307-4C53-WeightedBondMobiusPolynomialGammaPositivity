@@ -24,6 +24,30 @@
           "value": "该猜想把作者对弦图证明的伽马正性推广到所有有限图。若伽马展开的系数均非负，则经符号修正的莫比乌斯多项式具有非负、对称且单峰的系数序列。"
         }
       },
+      "review": {
+        "boundary_cases": "For the empty graph and each edgeless graph, the only weighted partition is the bottom. The component count equals the vertex count, and the polynomial and its only gamma coefficient are both one. The index bound also covers even and odd positive degrees.",
+        "correspondence": {
+          "conclusion": "For each graph there is a list of nonnegative real coefficients in the gamma basis whose linear combination equals the signed Möbius polynomial in the real polynomial ring.",
+          "correspondence": "Vertex relabelling gives an isomorphic weighted poset. Zero weights on nonblocks give a unique representation of each weighting. The finite recurrence determines the incidence values at the bottom, and the polynomial equation uses those values.",
+          "definitions": "Section 2 defines the admissible connected weighted blocks, weighted refinement, the incidence recurrence and the maximal-element sum. Section 4 gives the gamma basis and uses nonnegative real coefficients.",
+          "hypotheses": "The only input is a finite simple graph. The number of components and the degree are determined by the graph. Disconnected graphs and isolated vertices are included.",
+          "reviewer": "site-review-JfnDrtwMpPlBn4YVJD3hYR0iM6_1qeY3Naruehr1k-Q",
+          "scope": "The approved scope is only item one of Conjecture 4.12. Its authors prove the chordal case in Corollary 4.6 and report finite computations. The paper separately asks about a spanning subgraph comparison, real roots, and a symmetric function specialization.",
+          "source_statement": "Conjecture 4.12, item one, on page 26 of the fixed preprint asks for gamma positivity of the signed Möbius polynomial of each finite graph."
+        },
+        "dependencies": "The source identification uses Section 2 for the weighted poset, equation 2.1 for the recurrence, Proposition 2.4 for degree, and the definition at the start of Section 4 for gamma positivity. The Lean file imports Mathlib and makes these data explicit.",
+        "domains": "The vertex type is finite and labelled by the natural vertex count. Admissible weights and exponents are natural numbers, Möbius values are integers, and the expansion coefficients and polynomial are real.",
+        "evidence": {
+          "audit_sha256": "d1efdc5c2e4f589e6e1cf3f5a5bda15f63c653b8ffb3366ef687ae80c4918cdc",
+          "owner_pull_request": 1,
+          "proposal_sha256": "97eb2cf729300bc2123f97a1e5d13b97e910a4b2be6c860ba5f786a85bbbd62a"
+        },
+        "nonvacuity": "Every graph is an input. The singleton-bottom partition is admissible, and finite recursion gives the uniquely determined incidence values there and at every other admissible partition. The gamma equality is imposed for those values.",
+        "preparer": "site-publication-717dd37a832c66f04be1139270dfd330758b0d65",
+        "reviewer": "site-review-JfnDrtwMpPlBn4YVJD3hYR0iM6_1qeY3Naruehr1k-Q",
+        "source_sha256": "f3a41804f6adb2fcef37700c243ed4cec78b2bf59be1f6bd2e20b1a2ef5bf9c4",
+        "target_digest": "af3c284f0656408dd742d3619e4bca61e226d88009c27cc69739328ed6a9b5ba"
+      },
       "source": {
         "authors": [
           "Rafael S. González D’León",
@@ -35,7 +59,7 @@
         "revision": "717dd37a832c66f04be1139270dfd330758b0d65",
         "sha256": "f3a41804f6adb2fcef37700c243ed4cec78b2bf59be1f6bd2e20b1a2ef5bf9c4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "af3c284f0656408dd742d3619e4bca61e226d88009c27cc69739328ed6a9b5ba"
     }
   }
