@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The universal quantifier permits zero and one vertex and also permits isolated vertices.",
+      "clause": "finite-graph",
+      "conclusion": "The obligation concerns every finite graph, with the graph chosen before its gamma coefficients.",
+      "definitions": "A finite graph can be represented on the finite ordinal of its vertex count by relabelling its vertices.",
+      "dependencies": "Connected blocks and the adjacency relation are preserved under vertex relabelling.",
+      "hypotheses": "The graph has symmetric, loop-free adjacency. Neither connectivity nor chordality is required.",
+      "nonvacuity": "For every vertex count the edgeless simple graph supplies an instance of the universal quantifier.",
+      "quantifiers": "The natural number of vertices and every simple graph on that vertex type are universally quantified.",
+      "scope_and_credit": "The two named authors pose the general graph case in item one of Conjecture 4.12.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Single vertices admit only weight zero. There are no block conditions when the underlying partition is empty.",
+      "clause": "connected-weighted-blocks",
+      "conclusion": "The finset of admitted pairs represents the source weighted bond poset once per weighted partition.",
+      "definitions": "Membership requires each actual block to induce a connected subgraph and to have weight smaller than its size. Other indices are fixed to zero.",
+      "dependencies": "Finite partitions supply nonempty blocks and exhaust the vertex set, which bounds admissible weights by the vertex count.",
+      "hypotheses": "The public definition uses integer weights from zero through one less than the block size. Natural representatives cover exactly that interval.",
+      "nonvacuity": "The zero-weight singleton partition is admitted because every single vertex induces a connected graph.",
+      "quantifiers": "The filter ranges over all finite partitions and all block weight assignments of the given type.",
+      "scope_and_credit": "The weighted partition carrier and connected-block restriction are the original authors’ definitions in Section 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With one child the old and new weights agree. The empty partition has no upper blocks to check.",
+      "clause": "weighted-refinement",
+      "conclusion": "The upper weight lies between the sum of child weights and that sum plus one less than the number of children. These bounds express the source difference inequality.",
+      "definitions": "The underlying order is partition refinement. The children finset is exactly the decomposition of an upper block into lower blocks.",
+      "dependencies": "The finite partition refinement relation supplies containment and coverage of each upper block by disjoint children.",
+      "hypotheses": "Refinement makes the child count positive for every actual upper block, so subtracting one in the natural numbers yields the source upper bound.",
+      "nonvacuity": "Equal admissible weighted partitions satisfy the refinement bounds on every block.",
+      "quantifiers": "For each pair of admissible partitions and each upper block, the definition examines all lower blocks contained in it.",
+      "scope_and_credit": "Both weight inequalities follow the source order in Section 2, including the direction from finer to coarser.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the bottom the diagonal value is one. When the graph is empty, the bottom is the only value read by the polynomial.",
+      "clause": "bottom-and-incidence",
+      "conclusion": "Finite-poset induction identifies the witness on all admissible inputs with the source bottom-to-element incidence Möbius function.",
+      "definitions": "The bottom is the singleton finpartition with the constant zero weight function. The definition specifies the incidence function with its first argument fixed at the bottom.",
+      "dependencies": "The bottom definition on Lean line nineteen and the weighted refinement order supply the lower endpoint and predecessor relation.",
+      "hypotheses": "The recurrence ranges over admissible predecessors, excludes the partition being evaluated, and gives the bottom value one.",
+      "nonvacuity": "The recursion exists by finiteness and determines admissible values uniquely. Witness values at inadmissible arguments play no role.",
+      "quantifiers": "An integer-valued witness is constrained on each admissible weighted partition and summed over its strict predecessors.",
+      "scope_and_credit": "Equation 2.1 defines general intervals. The polynomial consumes exactly the intervals whose lower endpoint is the bottom.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An isolated component is a singleton with weight zero. The empty graph has one maximal element, its empty partition.",
+      "clause": "maximal-elements",
+      "conclusion": "All legal weights on a component partition appear among maximal elements. A refinement with identical blocks forces the weights to agree.",
+      "definitions": "The filter keeps maximal elements of the weighted bond poset. Their blocks are the vertex sets of the connected components.",
+      "dependencies": "Maximality is computed from the filtered carrier and the weighted refinement relation.",
+      "hypotheses": "No admissible block can mix graph components. Any partition whose blocks subdivide a connected component can be enlarged to component blocks.",
+      "nonvacuity": "A component partition with zero weights exists, including when the component partition is empty.",
+      "quantifiers": "A weighted partition is maximal precisely when every admissible upper partition refining it upward equals it.",
+      "scope_and_credit": "Section 2 describes all maximal elements, including graphs with more than one connected component.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exponent zero gives the constant monomial. For the empty graph, its single term has exponent zero and coefficient one.",
+      "clause": "mobius-polynomial",
+      "conclusion": "The finite sum yields the polynomial appearing in the conjecture, evaluated as a formal real polynomial.",
+      "definitions": "Each term has the bottom-to-partition Möbius value as coefficient and the sum of its actual block weights as exponent.",
+      "dependencies": "The polynomial reads just the incidence values determined by the recurrence on the admissible carrier.",
+      "hypotheses": "The coefficient is carried into the real polynomial ring by the integer-to-real embedding, which preserves its value and sign.",
+      "nonvacuity": "There is at least one maximal partition in the nonempty finite poset, and the paper gives the degree for every graph.",
+      "quantifiers": "The polynomial is summed over every maximal weighted partition of the fixed graph.",
+      "scope_and_credit": "The maximal-element formula of Section 2 is the source polynomial used in Conjecture 4.12.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With no vertices the image is empty. With all vertices isolated the image consists of the singleton sets.",
+      "clause": "component-count-and-degree",
+      "conclusion": "Natural subtraction therefore gives the rank and degree expressed in the paper as the vertex count minus the component count.",
+      "definitions": "The image of the vertex set under reachable-set formation contains exactly one distinct set for each connected component.",
+      "dependencies": "Reachability is the equivalence relation defining the connected components of an undirected graph.",
+      "hypotheses": "Component sets are nonempty and partition the vertices, so their count is at most the vertex count.",
+      "nonvacuity": "This count is defined for every finite graph, with no requirement to supply any component decomposition as input.",
+      "quantifiers": "The number of components is computed for each graph after its vertex count and adjacency are fixed.",
+      "scope_and_credit": "Proposition 2.4 establishes the degree used by the gamma expansion and by the sign in Conjecture 4.12.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singleton indexing set for the degree-zero gamma expansion contains the constant basis polynomial.",
+      "clause": "empty-graph",
+      "conclusion": "The Möbius polynomial is one, the degree is zero and the sole gamma coefficient is one.",
+      "definitions": "There is one admissible weighting of the empty partition because every weight index is a nonblock and has assigned value zero.",
+      "dependencies": "Lean lines twenty-five through thirty-eight produce the constant one using the diagonal Möbius value and the zero exponent.",
+      "hypotheses": "There is no vertex and hence no connected component. The sum of block weights is the empty sum.",
+      "nonvacuity": "The empty partition survives the filter and serves both as the minimum and as the only maximal element.",
+      "quantifiers": "The graph quantifier includes vertex count zero. Its bottom and maximal partitions are computed by the same definitions.",
+      "scope_and_credit": "The empty case follows directly from the original definitions and makes their extension to zero vertices explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree-zero basis consists of one. The last basis factor has exponent zero in even degree and exponent one in odd degree.",
+      "clause": "nonnegative-gamma-expansion",
+      "conclusion": "The signed Möbius polynomial equals the full gamma sum as a polynomial over the real numbers. The sign exponent is the degree.",
+      "definitions": "Each gamma basis element is the corresponding monomial times one plus the indeterminate raised to the degree minus twice the index.",
+      "dependencies": "The gamma basis in Section 4 uses Proposition 2.4 for degree and the incidence sum for the polynomial.",
+      "hypotheses": "Every coefficient is weakly nonnegative. The index range makes the final exponent nonnegative and natural subtraction exact.",
+      "nonvacuity": "Each graph has a genuine fixed polynomial from the incidence recurrence, and the expansion includes the index zero.",
+      "quantifiers": "For each graph the target asks for real coefficients at every index from zero through half the degree rounded down.",
+      "scope_and_credit": "This is the affirmative proposition posed in item one by González D’León and Wachs. Corollary 4.6 establishes its chordal case.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "97eb2cf729300bc2123f97a1e5d13b97e910a4b2be6c860ba5f786a85bbbd62a",
+  "repository": "lean4human/L4H-20261211-032307-4C53-WeightedBondMobiusPolynomialGammaPositivity",
+  "reviewer_operation": "site-review-JfnDrtwMpPlBn4YVJD3hYR0iM6_1qeY3Naruehr1k-Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed source is Conjecture 4.12 item one of the preprint by González D’León and Wachs. The frozen manuscript and Lean encode the arbitrary finite graph, the permitted weights and induced connected blocks, both bounds on weighted refinement, the singleton bottom, the strict incidence recurrence, the maximal-element sum with total weight, and the sign and gamma basis determined by vertex and component counts. Both displayed languages preserve these obligations. The empty case follows from the same definitions. Chordality belongs to the partial theorem. The conjectures comparing two polynomials or asking for real roots, and the question on complete graphs, each have their own source statements.",
+  "source_digest": "f3a41804f6adb2fcef37700c243ed4cec78b2bf59be1f6bd2e20b1a2ef5bf9c4",
+  "target_id": "proposition"
+}
