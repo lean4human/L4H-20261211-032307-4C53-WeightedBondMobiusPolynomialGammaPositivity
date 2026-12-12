@@ -1,0 +1,124 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G$ be any finite simple graph with $n$ vertices and $k$ connected components, and put $d=n-k$. Prove that the sign-corrected Möbius polynomial $(-1)^d\\mu_G(t)$ is $\\gamma$-positive. That is, show that there are nonnegative real numbers $\\gamma_0,\\ldots,\\gamma_{\\lfloor d/2\\rfloor}$ such that",
+      "id": "finite-graph",
+      "lean_fragment": "  exact ∀ (n : ℕ) (G : SimpleGraph (Fin n)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A weighted partition $\\pi$ of the vertices of $G$ is a set partition whose blocks $B$ induce connected subgraphs. Each block has an integer weight $w_B(\\pi)\\in\\{0,\\ldots,|B|-1\\}$. The weighted bond poset $W\\Pi_G$ consists of these weighted partitions. Its order $\\alpha\\le\\beta$ requires the underlying partition of $\\alpha$ to refine that of $\\beta$. Whenever a block $B$ of $\\beta$ is the union of $\\ell$ blocks $A_1,\\ldots,A_\\ell$ of $\\alpha$, the weights satisfy",
+      "id": "connected-weighted-blocks",
+      "lean_fragment": "    let WeightedPartition :=\n      Finpartition (Finset.univ : Finset (Fin n)) × (Finset (Fin n) → Fin (n + 1))\n    let weightedPartitions := (Finset.univ : Finset WeightedPartition).filter fun P =>\n      (∀ (B : Finset (Fin n)), B ∈ P.1.parts →\n        (P.2 B : ℕ) < B.card ∧ (G.induce (↑B : Set (Fin n))).Connected) ∧\n      (∀ B, B ∉ P.1.parts → P.2 B = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A weighted partition $\\pi$ of the vertices of $G$ is a set partition whose blocks $B$ induce connected subgraphs. Each block has an integer weight $w_B(\\pi)\\in\\{0,\\ldots,|B|-1\\}$. The weighted bond poset $W\\Pi_G$ consists of these weighted partitions. Its order $\\alpha\\le\\beta$ requires the underlying partition of $\\alpha$ to refine that of $\\beta$. Whenever a block $B$ of $\\beta$ is the union of $\\ell$ blocks $A_1,\\ldots,A_\\ell$ of $\\alpha$, the weights satisfy\n$$\n0\\le w_B(\\beta)-\\sum_{i=1}^{\\ell}w_{A_i}(\\alpha)\\le \\ell-1.\n$$",
+      "id": "weighted-refinement",
+      "lean_fragment": "    let refines : WeightedPartition → WeightedPartition → Prop := fun lower upper =>\n      lower.1 ≤ upper.1 ∧\n      ∀ B ∈ upper.1.parts,\n        let children := lower.1.parts.filter fun A => A ⊆ B\n        let weightSum := children.sum fun A => (lower.2 A : ℕ)\n        weightSum ≤ (upper.2 B : ℕ) ∧\n          (upper.2 B : ℕ) ≤ weightSum + (children.card - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The minimum $\\hat{0}$ consists of zero-weight singleton blocks. Use the incidence Möbius function, defined by $\\mu_P(x,x)=1$ and $\\mu_P(x,y)=-\\sum_{x\\le z<y}\\mu_P(x,z)$ for $x<y$. Put $w(\\pi)=\\sum_{B\\in\\pi}w_B(\\pi)$, where the sum runs over the underlying blocks. The Möbius polynomial is",
+      "id": "bottom-and-incidence",
+      "lean_fragment": "    ∃ mu : WeightedPartition → ℤ,\n      (∀ P ∈ weightedPartitions,\n        mu P = if P = bottom then 1 else\n          -((weightedPartitions.filter fun Q => Q ≠ P ∧ refines Q P).sum mu)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The maximal elements have the connected components of $G$ as their blocks, with all allowed choices of weights. This definition gives $\\mu_G(t)=1$ for the empty graph.",
+      "id": "maximal-elements",
+      "lean_fragment": "    let maximalPartitions := weightedPartitions.filter fun P =>\n      ∀ Q ∈ weightedPartitions, refines P Q → Q = P",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The minimum $\\hat{0}$ consists of zero-weight singleton blocks. Use the incidence Möbius function, defined by $\\mu_P(x,x)=1$ and $\\mu_P(x,y)=-\\sum_{x\\le z<y}\\mu_P(x,z)$ for $x<y$. Put $w(\\pi)=\\sum_{B\\in\\pi}w_B(\\pi)$, where the sum runs over the underlying blocks. The Möbius polynomial is\n$$\n\\mu_G(t)=\\sum_{\\pi\\in\\operatorname{Max}(W\\Pi_G)}\\mu_{W\\Pi_G}(\\hat{0},\\pi)t^{w(\\pi)}.\n$$",
+      "id": "mobius-polynomial",
+      "lean_fragment": "    let mobiusPolynomial : (WeightedPartition → ℤ) → Polynomial ℝ := fun mu =>\n      maximalPartitions.sum fun P =>\n        let weight := P.1.parts.sum fun B => (P.2 B : ℕ)\n        Polynomial.C (mu P : ℝ) * Polynomial.X ^ weight",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $G$ be any finite simple graph with $n$ vertices and $k$ connected components, and put $d=n-k$. Prove that the sign-corrected Möbius polynomial $(-1)^d\\mu_G(t)$ is $\\gamma$-positive. That is, show that there are nonnegative real numbers $\\gamma_0,\\ldots,\\gamma_{\\lfloor d/2\\rfloor}$ such that",
+      "id": "component-count-and-degree",
+      "lean_fragment": "    let components := (Finset.univ : Finset (Fin n)).image fun u =>\n      (Finset.univ : Finset (Fin n)).filter fun v => G.Reachable u v\n    let degree := n - components.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The maximal elements have the connected components of $G$ as their blocks, with all allowed choices of weights. This definition gives $\\mu_G(t)=1$ for the empty graph.",
+      "id": "empty-graph",
+      "lean_fragment": "    let bottom : WeightedPartition := (⊥, fun _ => 0)\n    let maximalPartitions := weightedPartitions.filter fun P =>\n      ∀ Q ∈ weightedPartitions, refines P Q → Q = P\n    let components := (Finset.univ : Finset (Fin n)).image fun u =>\n      (Finset.univ : Finset (Fin n)).filter fun v => G.Reachable u v\n    let degree := n - components.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $G$ be any finite simple graph with $n$ vertices and $k$ connected components, and put $d=n-k$. Prove that the sign-corrected Möbius polynomial $(-1)^d\\mu_G(t)$ is $\\gamma$-positive. That is, show that there are nonnegative real numbers $\\gamma_0,\\ldots,\\gamma_{\\lfloor d/2\\rfloor}$ such that\n$$\n(-1)^d\\mu_G(t)=\\sum_{j=0}^{\\lfloor d/2\\rfloor}\\gamma_j\\,t^j(1+t)^{d-2j}.\n$$",
+      "id": "nonnegative-gamma-expansion",
+      "lean_fragment": "      ∃ gamma : Fin (degree / 2 + 1) → ℝ,\n        (∀ j, 0 ≤ gamma j) ∧\n        (-1 : Polynomial ℝ) ^ degree * mobiusPolynomial mu =\n          Finset.univ.sum fun j : Fin (degree / 2 + 1) =>\n            Polynomial.C (gamma j) * Polynomial.X ^ j.val *\n              (1 + Polynomial.X) ^ (degree - 2 * j.val)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-742e49d91fcd4fefac4a2ef0d19b4f61e1e5a06c",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement encodes connected weighted partitions and their incidence Möbius values, then asks for an expansion of the signed polynomial with nonnegative real coefficients. The expansion uses the number of vertices minus the number of connected components.",
+      "credit": "Rafael S. González D’León and Michelle L. Wachs posed the first item of Conjecture 4.12. Their Corollary 4.6 proves the chordal case, and they report computer checks for connected graphs on at most seven vertices.",
+      "motivation": "The authors prove gamma positivity for chordal graphs. Extending it to all finite graphs would give nonnegative, symmetric and unimodal coefficients for the signed Möbius polynomial in full generality.",
+      "statement": "Let $G$ be any finite simple graph with $n$ vertices and $k$ connected components, and put $d=n-k$. Prove that the sign-corrected Möbius polynomial $(-1)^d\\mu_G(t)$ is $\\gamma$-positive. That is, show that there are nonnegative real numbers $\\gamma_0,\\ldots,\\gamma_{\\lfloor d/2\\rfloor}$ such that\n$$\n(-1)^d\\mu_G(t)=\\sum_{j=0}^{\\lfloor d/2\\rfloor}\\gamma_j\\,t^j(1+t)^{d-2j}.\n$$",
+      "title": "Gamma-positivity of weighted bond Möbius polynomials"
+    },
+    "zh": {
+      "contribution": "Lean 陈述编码连通加权划分及其莫比乌斯函数值，并要求经符号修正的多项式具有非负实系数的伽马展开。展开次数取顶点数减去连通分量数。",
+      "credit": "拉斐尔·冈萨雷斯·德莱昂和米歇尔·瓦克斯提出了猜想 4.12 第一项。他们在推论 4.6 证明了弦图情形，并报告了对至多七个顶点的连通图的计算检验。",
+      "motivation": "作者已证明弦图情形的伽马正性。若能推广到所有有限图，经符号修正的莫比乌斯多项式的系数就普遍具有非负性、对称性和单峰性。",
+      "statement": "设 $G$ 为任意有限简单图，有 $n$ 个顶点和 $k$ 个连通分量，令 $d=n-k$。证明经符号修正的莫比乌斯多项式 $(-1)^d\\mu_G(t)$ 具有 $\\gamma$-正性，即存在非负实数 $\\gamma_0,\\ldots,\\gamma_{\\lfloor d/2\\rfloor}$，使下式成立。\n$$\n(-1)^d\\mu_G(t)=\\sum_{j=0}^{\\lfloor d/2\\rfloor}\\gamma_j\\,t^j(1+t)^{d-2j}.\n$$",
+      "title": "加权键莫比乌斯多项式的伽马正性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-032307-4C53-WeightedBondMobiusPolynomialGammaPositivity",
+  "review_scope": {
+    "boundary_cases": "An empty graph has one empty weighted partition with incidence value one. Edgeless graphs have only the singleton partition, while disconnected graphs are handled by counting all distinct reachability classes.",
+    "correspondence": {
+      "conclusion": "For each graph there are nonnegative real coefficients whose expansion in the gamma basis equals the Möbius polynomial multiplied by the sign for its degree.",
+      "correspondence": "Relabelling vertices preserves the induced connected subgraphs and component classes. The normalized weight assignment represents each weighted partition once. The integer recurrence fixes its value from the minimum, and these values enter the real polynomial identity.",
+      "definitions": "Section 2 specifies the connected weighted blocks, weighted refinement, the minimum, the Möbius recurrence and the polynomial over maximal elements. Section 4 defines the gamma basis over the reals.",
+      "hypotheses": "The input is an arbitrary finite simple graph. Its component count and the exponent parameter are determined by the graph. Disconnected graphs and isolated vertices are included.",
+      "reviewer": "site-review-3-Fdbu0q4lj0MY2mlOLFKOUhXOZUqGv6QZGaniSM3Es",
+      "scope": "The target is the first item of Conjecture 4.12. The next item concerns the difference for a pair of graphs, while Conjecture 4.13 asks for real-rootedness. The same authors establish gamma positivity for chordal graphs.",
+      "source_statement": "Rafael S. González D’León and Michelle L. Wachs ask for gamma positivity of the signed Möbius polynomial of every finite graph in item one of Conjecture 4.12 on page 26 of the fixed preprint."
+    },
+    "dependencies": "The correspondence uses the finite partition refinement order, graph reachability and induced connectedness, finite integer sums, and ordinary polynomial powers and constants in Mathlib.",
+    "domains": "The number of vertices and all block weights are natural numbers with the paper’s finite bounds. Incidence values are integers. The final equality is in the real polynomial ring.",
+    "nonvacuity": "Each graph has the zero-weight singleton partition. A strict weighted coarsening decreases the number of blocks, so the recurrence determines values on every admissible partition. The gamma family always includes index zero.",
+    "preparer": "site-publication-742e49d91fcd4fefac4a2ef0d19b4f61e1e5a06c",
+    "reviewer": "site-review-3-Fdbu0q4lj0MY2mlOLFKOUhXOZUqGv6QZGaniSM3Es",
+    "source_sha256": "4176201b8a0ed0255b5a054a788c269d2b285a3319172a5076283250f3a53911",
+    "target_digest": "24cf39ff4b3658551c24f4dee32106a4cdbcaf09d8792c173c1779d3b02aee0b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rafael S. González D’León",
+      "Michelle L. Wachs"
+    ],
+    "locator": "Conjecture 4.12, item one, Section 4, page 26.",
+    "path": "README.md",
+    "prior_credit": "González D’León and Wachs state the conjecture for arbitrary graphs. They prove the chordal case in Theorem 1.2 and Corollary 4.6, and report computational checks for connected graphs on at most seven vertices.",
+    "revision": "742e49d91fcd4fefac4a2ef0d19b4f61e1e5a06c",
+    "sha256": "4176201b8a0ed0255b5a054a788c269d2b285a3319172a5076283250f3a53911"
+  },
+  "source_digest": "4176201b8a0ed0255b5a054a788c269d2b285a3319172a5076283250f3a53911",
+  "sources": {
+    "README.md": {
+      "sha256": "4176201b8a0ed0255b5a054a788c269d2b285a3319172a5076283250f3a53911"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact ∀ (n : ℕ) (G : SimpleGraph (Fin n)),\n    let WeightedPartition :=\n      Finpartition (Finset.univ : Finset (Fin n)) × (Finset (Fin n) → Fin (n + 1))\n    let weightedPartitions := (Finset.univ : Finset WeightedPartition).filter fun P =>\n      (∀ (B : Finset (Fin n)), B ∈ P.1.parts →\n        (P.2 B : ℕ) < B.card ∧ (G.induce (↑B : Set (Fin n))).Connected) ∧\n      (∀ B, B ∉ P.1.parts → P.2 B = 0)\n    let refines : WeightedPartition → WeightedPartition → Prop := fun lower upper =>\n      lower.1 ≤ upper.1 ∧\n      ∀ B ∈ upper.1.parts,\n        let children := lower.1.parts.filter fun A => A ⊆ B\n        let weightSum := children.sum fun A => (lower.2 A : ℕ)\n        weightSum ≤ (upper.2 B : ℕ) ∧\n          (upper.2 B : ℕ) ≤ weightSum + (children.card - 1)\n    let bottom : WeightedPartition := (⊥, fun _ => 0)\n    let maximalPartitions := weightedPartitions.filter fun P =>\n      ∀ Q ∈ weightedPartitions, refines P Q → Q = P\n    let components := (Finset.univ : Finset (Fin n)).image fun u =>\n      (Finset.univ : Finset (Fin n)).filter fun v => G.Reachable u v\n    let degree := n - components.card\n    let mobiusPolynomial : (WeightedPartition → ℤ) → Polynomial ℝ := fun mu =>\n      maximalPartitions.sum fun P =>\n        let weight := P.1.parts.sum fun B => (P.2 B : ℕ)\n        Polynomial.C (mu P : ℝ) * Polynomial.X ^ weight\n    ∃ mu : WeightedPartition → ℤ,\n      (∀ P ∈ weightedPartitions,\n        mu P = if P = bottom then 1 else\n          -((weightedPartitions.filter fun Q => Q ≠ P ∧ refines Q P).sum mu)) ∧\n      ∃ gamma : Fin (degree / 2 + 1) → ℝ,\n        (∀ j, 0 ≤ gamma j) ∧\n        (-1 : Polynomial ℝ) ^ degree * mobiusPolynomial mu =\n          Finset.univ.sum fun j : Fin (degree / 2 + 1) =>\n            Polynomial.C (gamma j) * Polynomial.X ^ j.val *\n              (1 + Polynomial.X) ^ (degree - 2 * j.val)\n",
+    "state": "preparing",
+    "target_digest": "24cf39ff4b3658551c24f4dee32106a4cdbcaf09d8792c173c1779d3b02aee0b"
+  },
+  "target_id": "proposition"
+}
