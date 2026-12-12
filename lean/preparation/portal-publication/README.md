@@ -30,3 +30,20 @@ The portal freezes the statement below and registers the exact [Lean target](../
     \mu_G(t)=\sum_{\pi\in\operatorname{Max}(W\Pi_G)}\mu_{W\Pi_G}(\hat{0},\pi)t^{w(\pi)}.
     $$
     The maximal elements have the connected components of $G$ as their blocks, with all allowed choices of weights. This definition gives $\mu_G(t)=1$ for the empty graph.
+
+## Source attribution
+
+Authors: Rafael S. González D’León, Michelle L. Wachs
+
+Location: Conjecture 4.12, item one, Section 4, page 26.
+
+González D’León and Wachs state the conjecture for arbitrary graphs. They prove the chordal case in Theorem 1.2 and Corollary 4.6, and report computational checks for connected graphs on at most seven vertices.
+
+Previous manuscript commit: `717dd37a832c66f04be1139270dfd330758b0d65`
+
+## 中文题面
+
+设 $G$ 为任意有限简单图，有 $n$ 个顶点和 $k$ 个连通分量，令 $d=n-k$。证明经符号修正的莫比乌斯多项式 $(-1)^d\mu_G(t)$ 具有 $\gamma$-正性，即存在非负实数 $\gamma_0,\ldots,\gamma_{\lfloor d/2\rfloor}$，使下式成立。
+$$
+(-1)^d\mu_G(t)=\sum_{j=0}^{\lfloor d/2\rfloor}\gamma_j\,t^j(1+t)^{d-2j}.
+$$

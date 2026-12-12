@@ -6,7 +6,7 @@ def wishpool_target_prop : Prop := by
     let WeightedPartition :=
       Finpartition (Finset.univ : Finset (Fin n)) × (Finset (Fin n) → Fin (n + 1))
     let weightedPartitions := (Finset.univ : Finset WeightedPartition).filter fun P =>
-      (∀ B ∈ P.1.parts,
+      (∀ (B : Finset (Fin n)), B ∈ P.1.parts →
         (P.2 B : ℕ) < B.card ∧ (G.induce (↑B : Set (Fin n))).Connected) ∧
       (∀ B, B ∉ P.1.parts → P.2 B = 0)
     let refines : WeightedPartition → WeightedPartition → Prop := fun lower upper =>
