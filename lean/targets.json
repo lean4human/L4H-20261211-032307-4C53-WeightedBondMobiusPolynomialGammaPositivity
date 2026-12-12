@@ -32,11 +32,11 @@
         "locator": "Conjecture 4.12, item one, Section 4, page 26.",
         "path": "README.md",
         "prior_credit": "González D’León and Wachs state the conjecture for arbitrary graphs. They prove the chordal case in Theorem 1.2 and Corollary 4.6, and report computational checks for connected graphs on at most seven vertices.",
-        "revision": "717dd37a832c66f04be1139270dfd330758b0d65",
-        "sha256": "f3a41804f6adb2fcef37700c243ed4cec78b2bf59be1f6bd2e20b1a2ef5bf9c4"
+        "revision": "742e49d91fcd4fefac4a2ef0d19b4f61e1e5a06c",
+        "sha256": "4176201b8a0ed0255b5a054a788c269d2b285a3319172a5076283250f3a53911"
       },
       "state": "preparing",
-      "target_digest": "af3c284f0656408dd742d3619e4bca61e226d88009c27cc69739328ed6a9b5ba"
+      "target_digest": "24cf39ff4b3658551c24f4dee32106a4cdbcaf09d8792c173c1779d3b02aee0b"
     }
   }
 }
