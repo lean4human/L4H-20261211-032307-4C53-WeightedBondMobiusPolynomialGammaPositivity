@@ -24,6 +24,30 @@
           "value": "该猜想把作者对弦图证明的伽马正性推广到所有有限图。若伽马展开的系数均非负，则经符号修正的莫比乌斯多项式具有非负、对称且单峰的系数序列。"
         }
       },
+      "review": {
+        "boundary_cases": "An empty graph has one empty weighted partition with incidence value one. Edgeless graphs have only the singleton partition, while disconnected graphs are handled by counting all distinct reachability classes.",
+        "correspondence": {
+          "conclusion": "For each graph there are nonnegative real coefficients whose expansion in the gamma basis equals the Möbius polynomial multiplied by the sign for its degree.",
+          "correspondence": "Relabelling vertices preserves the induced connected subgraphs and component classes. The normalized weight assignment represents each weighted partition once. The integer recurrence fixes its value from the minimum, and these values enter the real polynomial identity.",
+          "definitions": "Section 2 specifies the connected weighted blocks, weighted refinement, the minimum, the Möbius recurrence and the polynomial over maximal elements. Section 4 defines the gamma basis over the reals.",
+          "hypotheses": "The input is an arbitrary finite simple graph. Its component count and the exponent parameter are determined by the graph. Disconnected graphs and isolated vertices are included.",
+          "reviewer": "site-review-3-Fdbu0q4lj0MY2mlOLFKOUhXOZUqGv6QZGaniSM3Es",
+          "scope": "The target is the first item of Conjecture 4.12. The next item concerns the difference for a pair of graphs, while Conjecture 4.13 asks for real-rootedness. The same authors establish gamma positivity for chordal graphs.",
+          "source_statement": "Rafael S. González D’León and Michelle L. Wachs ask for gamma positivity of the signed Möbius polynomial of every finite graph in item one of Conjecture 4.12 on page 26 of the fixed preprint."
+        },
+        "dependencies": "The correspondence uses the finite partition refinement order, graph reachability and induced connectedness, finite integer sums, and ordinary polynomial powers and constants in Mathlib.",
+        "domains": "The number of vertices and all block weights are natural numbers with the paper’s finite bounds. Incidence values are integers. The final equality is in the real polynomial ring.",
+        "evidence": {
+          "audit_sha256": "6564e1b5ba598281b7bc28d467793fcffba83811499e4d822ed7af7a5eead298",
+          "owner_pull_request": 2,
+          "proposal_sha256": "e3b6ec063b1bb7613122259a89d1a588fc439b461058bf673f9cc1682dc29755"
+        },
+        "nonvacuity": "Each graph has the zero-weight singleton partition. A strict weighted coarsening decreases the number of blocks, so the recurrence determines values on every admissible partition. The gamma family always includes index zero.",
+        "preparer": "site-publication-742e49d91fcd4fefac4a2ef0d19b4f61e1e5a06c",
+        "reviewer": "site-review-3-Fdbu0q4lj0MY2mlOLFKOUhXOZUqGv6QZGaniSM3Es",
+        "source_sha256": "4176201b8a0ed0255b5a054a788c269d2b285a3319172a5076283250f3a53911",
+        "target_digest": "24cf39ff4b3658551c24f4dee32106a4cdbcaf09d8792c173c1779d3b02aee0b"
+      },
       "source": {
         "authors": [
           "Rafael S. González D’León",
@@ -35,7 +59,7 @@
         "revision": "742e49d91fcd4fefac4a2ef0d19b4f61e1e5a06c",
         "sha256": "4176201b8a0ed0255b5a054a788c269d2b285a3319172a5076283250f3a53911"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "24cf39ff4b3658551c24f4dee32106a4cdbcaf09d8792c173c1779d3b02aee0b"
     }
   }
